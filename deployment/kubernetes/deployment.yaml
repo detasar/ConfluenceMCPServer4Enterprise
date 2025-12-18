@@ -1,0 +1,160 @@
+# Kubernetes Deployment for Confluence MCP Server
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: confluence-mcp-server
+  namespace: mcp
+  labels:
+    app: confluence-mcp
+    version: v1
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: confluence-mcp
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: confluence-mcp
+        version: v1
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9000"
+        prometheus.io/path: "/metrics"
+    spec:
+      serviceAccountName: confluence-mcp
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+      containers:
+      - name: confluence-mcp
+        image: your-registry/confluence-mcp-server:latest
+        imagePullPolicy: Always
+        ports:
+        - name: http
+          containerPort: 9000
+          protocol: TCP
+        env:
+        - name: CONFLUENCE_URL
+          valueFrom:
+            secretKeyRef:
+              name: confluence-mcp-secrets
+              key: confluence-url
+        - name: CONFLUENCE_PERSONAL_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: confluence-mcp-secrets
+              key: confluence-token
+              optional: true
+        - name: CONFLUENCE_SSL_VERIFY
+          valueFrom:
+            configMapKeyRef:
+              name: confluence-mcp-config
+              key: ssl-verify
+        - name: CONFLUENCE_SPACES_FILTER
+          valueFrom:
+            configMapKeyRef:
+              name: confluence-mcp-config
+              key: spaces-filter
+              optional: true
+        - name: READ_ONLY_MODE
+          valueFrom:
+            configMapKeyRef:
+              name: confluence-mcp-config
+              key: read-only
+        - name: MCP_LOCALE
+          valueFrom:
+            configMapKeyRef:
+              name: confluence-mcp-config
+              key: locale
+        - name: LOG_LEVEL
+          valueFrom:
+            configMapKeyRef:
+              name: confluence-mcp-config
+              key: log-level
+        - name: AUDIT_ENABLED
+          value: "true"
+        - name: AUDIT_LOG_PATH
+          value: "/var/log/confluence-mcp/audit.jsonl"
+        - name: TRANSPORT
+          value: "sse"
+        - name: HOST
+          value: "0.0.0.0"
+        - name: PORT
+          value: "9000"
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "100m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 9000
+          initialDelaySeconds: 10
+          periodSeconds: 30
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 9000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        volumeMounts:
+        - name: logs
+          mountPath: /var/log/confluence-mcp
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+              - ALL
+      volumes:
+      - name: logs
+        emptyDir: {}
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchExpressions:
+                - key: app
+                  operator: In
+                  values:
+                  - confluence-mcp
+              topologyKey: kubernetes.io/hostname
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: confluence-mcp-service
+  namespace: mcp
+  labels:
+    app: confluence-mcp
+spec:
+  type: ClusterIP
+  selector:
+    app: confluence-mcp
+  ports:
+  - name: http
+    port: 9000
+    targetPort: 9000
+    protocol: TCP
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: confluence-mcp
+  namespace: mcp

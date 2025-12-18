@@ -1,0 +1,94 @@
+{
+    "tool": {
+        "search": {
+            "name": "Confluence Search",
+            "description": "Search Confluence content using CQL query or simple text"
+        },
+        "get_page": {
+            "name": "Get Page",
+            "description": "Get page content in Markdown format by ID or title"
+        },
+        "get_page_children": {
+            "name": "Get Page Children",
+            "description": "Get child pages of a specific page"
+        },
+        "get_comments": {
+            "name": "Get Comments",
+            "description": "Get comments for a specific page"
+        },
+        "get_labels": {
+            "name": "Get Labels",
+            "description": "Get labels for a specific page"
+        },
+        "create_page": {
+            "name": "Create Page",
+            "description": "Create a new page in the specified space"
+        },
+        "update_page": {
+            "name": "Update Page",
+            "description": "Update content of an existing page"
+        },
+        "delete_page": {
+            "name": "Delete Page",
+            "description": "Delete an existing page"
+        },
+        "add_comment": {
+            "name": "Add Comment",
+            "description": "Add a comment to a page"
+        },
+        "add_label": {
+            "name": "Add Label",
+            "description": "Add a label to a page"
+        },
+        "check_permission": {
+            "name": "Check Permission",
+            "description": "Check if user has permission to access specified content"
+        },
+        "search_user": {
+            "name": "Search User",
+            "description": "Search for Confluence users"
+        }
+    },
+    "error": {
+        "permission_denied": "You don't have permission to access this content",
+        "page_not_found": "Page not found: {page_id}",
+        "space_not_found": "Space not found: {space_key}",
+        "authentication_failed": "Authentication failed. Please verify your credentials",
+        "token_expired": "Your access token has expired. Please re-authenticate",
+        "rate_limit_exceeded": "Too many requests. Please wait {seconds} seconds",
+        "invalid_cql": "Invalid CQL query: {error}",
+        "content_too_large": "Content too large. Maximum {max_size} characters allowed",
+        "operation_not_allowed": "This operation is not available in read-only mode",
+        "space_not_allowed": "Access to this space is restricted: {space_key}",
+        "tool_disabled": "This tool is disabled: {tool_name}",
+        "invalid_page_id": "Invalid page ID format: {page_id}",
+        "parent_not_found": "Parent page not found: {parent_id}",
+        "title_exists": "A page with this title already exists in the space",
+        "internal_error": "An internal error occurred. Please try again",
+        "confluence_unavailable": "Confluence server is unavailable. Please try again later"
+    },
+    "success": {
+        "page_created": "Page created successfully: {title}",
+        "page_updated": "Page updated successfully: {title}",
+        "page_deleted": "Page deleted successfully: {page_id}",
+        "comment_added": "Comment added successfully",
+        "label_added": "Label added successfully: {label}"
+    },
+    "info": {
+        "search_results": "{count} results found",
+        "no_results": "No results found",
+        "permission_check_passed": "Permission check passed",
+        "permission_check_failed": "Permission check failed",
+        "read_only_mode": "Server is running in read-only mode",
+        "connecting": "Connecting to Confluence...",
+        "connected": "Connected to Confluence successfully"
+    },
+    "audit": {
+        "action_read": "Content read",
+        "action_create": "Content created",
+        "action_update": "Content updated",
+        "action_delete": "Content deleted",
+        "permission_denied": "Permission denied",
+        "sensitive_content_detected": "Sensitive content detected"
+    }
+}

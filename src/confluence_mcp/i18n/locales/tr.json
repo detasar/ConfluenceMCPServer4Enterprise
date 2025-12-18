@@ -1,0 +1,94 @@
+{
+    "tool": {
+        "search": {
+            "name": "Confluence Arama",
+            "description": "CQL sorgusu veya basit metin ile Confluence içeriğinde arama yapar"
+        },
+        "get_page": {
+            "name": "Sayfa Getir",
+            "description": "ID veya başlık ile sayfa içeriğini Markdown formatında getirir"
+        },
+        "get_page_children": {
+            "name": "Alt Sayfaları Getir",
+            "description": "Belirtilen sayfanın alt sayfalarını listeler"
+        },
+        "get_comments": {
+            "name": "Yorumları Getir",
+            "description": "Belirtilen sayfanın yorumlarını getirir"
+        },
+        "get_labels": {
+            "name": "Etiketleri Getir",
+            "description": "Belirtilen sayfanın etiketlerini getirir"
+        },
+        "create_page": {
+            "name": "Sayfa Oluştur",
+            "description": "Belirtilen space'te yeni bir sayfa oluşturur"
+        },
+        "update_page": {
+            "name": "Sayfa Güncelle",
+            "description": "Mevcut bir sayfanın içeriğini günceller"
+        },
+        "delete_page": {
+            "name": "Sayfa Sil",
+            "description": "Mevcut bir sayfayı siler"
+        },
+        "add_comment": {
+            "name": "Yorum Ekle",
+            "description": "Bir sayfaya yorum ekler"
+        },
+        "add_label": {
+            "name": "Etiket Ekle",
+            "description": "Bir sayfaya etiket ekler"
+        },
+        "check_permission": {
+            "name": "Yetki Kontrolü",
+            "description": "Kullanıcının belirtilen içeriğe erişim yetkisini kontrol eder"
+        },
+        "search_user": {
+            "name": "Kullanıcı Ara",
+            "description": "Confluence kullanıcılarını arar"
+        }
+    },
+    "error": {
+        "permission_denied": "Bu içeriğe erişim yetkiniz bulunmuyor",
+        "page_not_found": "Sayfa bulunamadı: {page_id}",
+        "space_not_found": "Space bulunamadı: {space_key}",
+        "authentication_failed": "Kimlik doğrulama başarısız. Lütfen bilgilerinizi kontrol edin",
+        "token_expired": "Erişim token'ınız süresi doldu. Lütfen tekrar giriş yapın",
+        "rate_limit_exceeded": "Çok fazla istek gönderdiniz. Lütfen {seconds} saniye bekleyin",
+        "invalid_cql": "Geçersiz CQL sorgusu: {error}",
+        "content_too_large": "İçerik çok büyük. Maksimum {max_size} karakter destekleniyor",
+        "operation_not_allowed": "Bu işlem salt-okunur modda kullanılamaz",
+        "space_not_allowed": "Bu space'e erişim kısıtlıdır: {space_key}",
+        "tool_disabled": "Bu araç devre dışı bırakılmış: {tool_name}",
+        "invalid_page_id": "Geçersiz sayfa ID formatı: {page_id}",
+        "parent_not_found": "Üst sayfa bulunamadı: {parent_id}",
+        "title_exists": "Bu başlıkta bir sayfa zaten mevcut",
+        "internal_error": "Dahili bir hata oluştu. Lütfen tekrar deneyin",
+        "confluence_unavailable": "Confluence sunucusuna ulaşılamıyor. Lütfen daha sonra tekrar deneyin"
+    },
+    "success": {
+        "page_created": "Sayfa başarıyla oluşturuldu: {title}",
+        "page_updated": "Sayfa başarıyla güncellendi: {title}",
+        "page_deleted": "Sayfa başarıyla silindi: {page_id}",
+        "comment_added": "Yorum başarıyla eklendi",
+        "label_added": "Etiket başarıyla eklendi: {label}"
+    },
+    "info": {
+        "search_results": "{count} sonuç bulundu",
+        "no_results": "Sonuç bulunamadı",
+        "permission_check_passed": "Yetki kontrolü başarılı",
+        "permission_check_failed": "Yetki kontrolü başarısız",
+        "read_only_mode": "Sunucu salt-okunur modda çalışıyor",
+        "connecting": "Confluence'a bağlanılıyor...",
+        "connected": "Confluence'a başarıyla bağlandı"
+    },
+    "audit": {
+        "action_read": "İçerik okundu",
+        "action_create": "İçerik oluşturuldu",
+        "action_update": "İçerik güncellendi",
+        "action_delete": "İçerik silindi",
+        "permission_denied": "Erişim reddedildi",
+        "sensitive_content_detected": "Hassas içerik tespit edildi"
+    }
+}

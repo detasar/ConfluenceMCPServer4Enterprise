@@ -1,0 +1,43 @@
+# ConfigMap for Confluence MCP Server
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: confluence-mcp-config
+  namespace: mcp
+  labels:
+    app: confluence-mcp
+data:
+  # SSL verification (set to "false" for self-signed certs)
+  ssl-verify: "true"
+
+  # Comma-separated space keys (leave empty for all)
+  spaces-filter: ""
+
+  # Read-only mode
+  read-only: "false"
+
+  # Locale (en or tr)
+  locale: "en"
+
+  # Log level (DEBUG, INFO, WARNING, ERROR)
+  log-level: "INFO"
+
+  # Enabled tools (leave empty for all)
+  # Example: "confluence_search,confluence_get_page,confluence_get_comments"
+  enabled-tools: ""
+---
+# Secret template for Confluence credentials
+# Apply with: kubectl create secret generic confluence-mcp-secrets \
+#   --from-literal=confluence-url=https://confluence.example.com \
+#   --from-literal=confluence-token=your-pat-token
+apiVersion: v1
+kind: Secret
+metadata:
+  name: confluence-mcp-secrets
+  namespace: mcp
+  labels:
+    app: confluence-mcp
+type: Opaque
+stringData:
+  confluence-url: "https://confluence.example.com"
+  confluence-token: "your-personal-access-token"

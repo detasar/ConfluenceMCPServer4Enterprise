@@ -1,0 +1,57 @@
+# Ingress for Confluence MCP Server
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: confluence-mcp-ingress
+  namespace: mcp
+  labels:
+    app: confluence-mcp
+  annotations:
+    # NGINX Ingress Controller annotations
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "86400"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "86400"
+    nginx.ingress.kubernetes.io/proxy-buffering: "off"
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+
+    # Rate limiting
+    nginx.ingress.kubernetes.io/limit-rps: "10"
+    nginx.ingress.kubernetes.io/limit-connections: "10"
+
+    # Security headers
+    nginx.ingress.kubernetes.io/configuration-snippet: |
+      add_header X-Content-Type-Options nosniff always;
+      add_header X-Frame-Options DENY always;
+      add_header X-XSS-Protection "1; mode=block" always;
+      add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+spec:
+  ingressClassName: nginx
+  tls:
+  - hosts:
+    - mcp.example.com
+    secretName: confluence-mcp-tls
+  rules:
+  - host: mcp.example.com
+    http:
+      paths:
+      - path: /sse
+        pathType: Prefix
+        backend:
+          service:
+            name: confluence-mcp-service
+            port:
+              number: 9000
+      - path: /mcp
+        pathType: Prefix
+        backend:
+          service:
+            name: confluence-mcp-service
+            port:
+              number: 9000
+      - path: /healthz
+        pathType: Exact
+        backend:
+          service:
+            name: confluence-mcp-service
+            port:
+              number: 9000
